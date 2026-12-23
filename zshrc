@@ -70,14 +70,19 @@ export EDITOR="code -w"
 export VSCODE_SHELL_INTEGRATION=1
 
 # Plugins: Autosuggestions + Syntax Highlighting
-if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-fi
-if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
+# Homebrew lives in /opt/homebrew on Apple Silicon and /usr/local on Intel
+for brew_share in /opt/homebrew/share /usr/local/share; do
+  if [[ -r $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh
+  fi
+  if [[ -r $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  fi
+done
+unset brew_share
 
 # Visual Styles
+typeset -gA ZSH_HIGHLIGHT_STYLES         # keeps the lines below from failing if the plugin is missing
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#555 italic'
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern cursor)
 ZSH_HIGHLIGHT_STYLES[comment]='fg=#666'
