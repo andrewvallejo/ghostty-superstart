@@ -144,7 +144,7 @@ You can combine flags to skip multiple steps:
 
 | Tool          | Path                                                         | Notes                                                                                                                   |
 | ------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Ghostty       | `~/Library/Application Support/com.mitchellh.ghostty/config` | Sets up font, cursor style, and other terminal appearance options.                                                      |
+| Ghostty       | `~/Library/Application Support/com.mitchellh.ghostty/config` | Sets up font and cursor style. Your existing settings are kept below ours.                                              |
 | Zsh           | `~/.zshrc`                                                   | Replaces your `.zshrc` with Oh My Zsh, Powerlevel10k, aliases, and plugin setup for autosuggestions and syntax highlighting. |
 | Powerlevel10k | `~/.p10k.zsh`                                                | Stores your prompt theme configuration (colors, icons, and layout). Can be reconfigured anytime using `p10k configure`. |
 | VS Code       | `~/Library/Application Support/Code/User/settings.json`      | Adds terminal theme, font, and color customizations to match Ghostty. Settings you already have are left as they are.   |
@@ -254,6 +254,8 @@ After making any changes, reload the shell so they take effect:
 ```bash
 source ~/.zshrc
 ```
+
+> **Note**: Running the installer again replaces `~/.zshrc`. Your version is saved as a backup first, so copy your own aliases back from there.
 
 > **Tip**: Run `alias` to see all active shortcuts (system + custom).
 
