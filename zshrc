@@ -158,7 +158,7 @@ helpMenu() {
     ""|help)
       echo ""
       echo "┌───────────────────────────────────────────────┐"
-      echo "│ 🧭 Ghostty Superstart FAQs                   │"
+      echo "│ 🧭 Ghostty Superstart FAQs                    │"
       echo "└───────────────────────────────────────────────┘"
       echo ""
       echo "Usage:"
@@ -179,7 +179,7 @@ helpMenu() {
       echo "  • To see all terminal aliases, type 'alias'"
       echo "  • To view your custom alias sets, use 'library', 'lib', or 'l'"
       echo "  • Input color changes based on command validity."
-      echo "  • Typo Legend: Y = auto-correct, E = edit, A = abort, B = run anyway"
+      echo "  • Typo Legend: Y = auto-correct, N = run anyway, E = edit, A = abort"
       echo ""
       ;;
     *)
