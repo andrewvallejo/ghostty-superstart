@@ -224,7 +224,6 @@ Aliases and functions let you move faster by shortening or grouping commands you
       </td>
     </tr>
     <tr><td><code>zrc</code></td><td><code>open ~/.zshrc</code></td><td>Open Zsh configuration file</td></tr>
-    <tr><td><code>p10k</code></td><td><code>p10k configure</code></td><td>Reconfigure Powerlevel10k</td></tr>
     <tr><td><code>reload</code></td><td><code>source ~/.zshrc</code></td><td>Reload Zsh configuration</td></tr>
     <tr><td><code>c</code></td><td><code>code .</code></td><td>Open VS Code in current directory</td></tr>
     <tr><td><code>brewup</code></td><td><code>brew update && brew upgrade && brew cleanup</code></td><td>Update and clean Homebrew</td></tr>

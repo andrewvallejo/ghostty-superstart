@@ -85,7 +85,6 @@ alias boo='ghostty +boo'                 # 👻 fun Easter egg
 
 # Config Shortcuts
 alias zrc='open ~/.zshrc'                # open zsh configuration file
-alias p10k='p10k configure'              # reconfigure Powerlevel10k
 alias reload='source ~/.zshrc'           # reload zsh configuration
 alias c='code .'                         # open VS Code in current directory
 alias rl='reload l'                      # reload + open library
@@ -119,7 +118,7 @@ alias library:ghostty='
 '
 
 alias library:system='
-  GREP_COLOR="1;36" grep --color=always "^alias zrc\|alias p10k\|alias reload" ~/.zshrc |
+  GREP_COLOR="1;36" grep --color=always "^alias zrc\|alias reload" ~/.zshrc |
   highlights
 '
 
