@@ -36,14 +36,14 @@ export VSCODE_SHELL_INTEGRATION=1
 
 # Plugins: Autosuggestions + Syntax Highlighting
 # Homebrew lives in /opt/homebrew on Apple Silicon and /usr/local on Intel
-for brew_share in /opt/homebrew/share /usr/local/share; do
-  if [[ -r $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-    source $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh
-  fi
-  if [[ -r $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-    source $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-  fi
-done
+brew_share=/usr/local/share
+[[ -d /opt/homebrew/share ]] && brew_share=/opt/homebrew/share
+if [[ -r $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+if [[ -r $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  source $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
 unset brew_share
 
 # Visual Styles
