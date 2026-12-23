@@ -77,7 +77,7 @@ macOS with <a href='https://brew.sh'>Homebrew</a> installed
 ```bash
 git clone https://github.com/andrewvallejo/ghostty-superstart.git
 cd ghostty-superstart
-brew bundle && chmod +x install.sh && ./install.sh
+chmod +x install.sh && ./install.sh
 ```
 
 ---
@@ -94,7 +94,7 @@ You can skip specific parts of the setup if you’ve already configured them:
 ./install.sh --skip-zsh       # Skip installing .zshrc
 ./install.sh --skip-ghostty   # Skip modifying Ghostty config
 ./install.sh --skip-vscode    # Skip updating VS Code settings
-./install.sh --skip-pk10      # Skip Powerlevel10k pre-configuration
+./install.sh --skip-p10k      # Skip Powerlevel10k pre-configuration
 ```
 
 You can combine flags to skip multiple steps:
@@ -134,7 +134,7 @@ You can combine flags to skip multiple steps:
 | **zsh-syntax-highlighting** | Plugin    | Adds syntax highlighting to commands while typing in Zsh.       | [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) |
 | **ghostty**                 | Terminal  | Fast, GPU-accelerated terminal emulator for macOS.              | [ghostty.org](https://ghostty.org)                                              |
 | **font-fira-code**          | Font      | Monospaced font with programming ligatures.                     | [Fira Code](https://github.com/tonsky/FiraCode)                                 |
-| **font-meslo-lg-nerd-font** | Font      | Powerlevel10k-compatible Nerd Font (default in themes).         | [nerdfonts.com](https://www.nerdfonts.com)                                      |
+| **font-meslo-lg-nerd-font** | Font      | Nerd Font that fills in the prompt icons in VS Code.            | [nerdfonts.com](https://www.nerdfonts.com)                                      |
 
 <!-- ============================================================
    Ghostty Superstart – Setup - Configuration Directory
@@ -144,11 +144,12 @@ You can combine flags to skip multiple steps:
 
 | Tool          | Path                                                         | Notes                                                                                                                   |
 | ------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Ghostty       | `~/Library/Application Support/com.mitchellh.ghostty/config` | Sets up font, cursor style, and other terminal appearance options.                                                      |
-| Zsh           | `~/.zshrc`                                                   | Adds Oh My Zsh, Powerlevel10k, aliases, and plugin setup for autosuggestions and syntax highlighting.                   |
+| Ghostty       | `~/Library/Application Support/com.mitchellh.ghostty/config` | Sets up font and cursor style. Your existing settings are kept below ours.                                              |
+| Zsh           | `~/.zshrc`                                                   | Replaces your `.zshrc` with Oh My Zsh, Powerlevel10k, aliases, and plugin setup for autosuggestions and syntax highlighting. |
 | Powerlevel10k | `~/.p10k.zsh`                                                | Stores your prompt theme configuration (colors, icons, and layout). Can be reconfigured anytime using `p10k configure`. |
-| VS Code       | `~/Library/Application Support/Code/User/settings.json`      | Appends terminal theme, font, and color customizations to match Ghostty.                                                |
+| VS Code       | `~/Library/Application Support/Code/User/settings.json`      | Adds terminal theme, font, and color customizations to match Ghostty. Settings you already have are left as they are.   |
 
+> If a file already exists and would change, the installer first saves a copy next to it, ending in `.bak.<date>-<time>`.
 > Navigate to configs in Terminal via `open <path>`.
 > VS Code must be accessed directly through the Command Palette (`⌘ + ⇧ + P` → “Open Settings (JSON)”).
 
@@ -213,7 +214,7 @@ Aliases and functions let you move faster by shortening or grouping commands you
       </td>
     </tr>
     <tr><td><code>ghost</code></td><td><code>open -a Ghostty .</code></td><td>Open Ghostty in current directory</td></tr>
-    <tr><td><code>gh</code></td><td><code>ghostty</code></td><td>Launch Ghostty</td></tr>
+    <tr><td><code>gh</code></td><td><code>ghostty</code></td><td>Launch Ghostty (skipped if GitHub CLI is installed)</td></tr>
     <tr><td><code>ghelp</code></td><td><code>ghostty +help</code></td><td>Open Ghostty help menu</td></tr>
     <tr><td><code>boo</code></td><td><code>ghostty +boo</code></td><td>Fun Ghostty Easter egg</td></tr>
     <!-- ───────────── System & Utility Aliases ───────────── -->
@@ -223,8 +224,8 @@ Aliases and functions let you move faster by shortening or grouping commands you
       </td>
     </tr>
     <tr><td><code>zrc</code></td><td><code>open ~/.zshrc</code></td><td>Open Zsh configuration file</td></tr>
-    <tr><td><code>p10k</code></td><td><code>p10k configure</code></td><td>Reconfigure Powerlevel10k</td></tr>
     <tr><td><code>reload</code></td><td><code>source ~/.zshrc</code></td><td>Reload Zsh configuration</td></tr>
+    <tr><td><code>rl</code></td><td><code>reload && l</code></td><td>Reload, then show the library</td></tr>
     <tr><td><code>c</code></td><td><code>code .</code></td><td>Open VS Code in current directory</td></tr>
     <tr><td><code>brewup</code></td><td><code>brew update && brew upgrade && brew cleanup</code></td><td>Update and clean Homebrew</td></tr>
     <tr><td><code>library</code>, <code>lib</code>, <code>l</code></td><td><code>libraryMap</code></td><td>Show categorized alias reference</td></tr>
@@ -253,6 +254,8 @@ After making any changes, reload the shell so they take effect:
 ```bash
 source ~/.zshrc
 ```
+
+> **Note**: Running the installer again replaces `~/.zshrc`. Your version is saved as a backup first, so copy your own aliases back from there.
 
 > **Tip**: Run `alias` to see all active shortcuts (system + custom).
 

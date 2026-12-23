@@ -1,39 +1,4 @@
 # ============================================================
-# USER ALIASES — SAFE TO EDIT
-# ============================================================
-
-# Terminal Shortcuts
-alias ll='ls -alF'                       # detailed file list
-alias la='ls -A'                         # show hidden files
-alias lc='ls -CF'                        # compact list
-alias gs='git status'                    # quick Git status
-alias gc='git commit'                    # shorthand for commit
-alias gp='git push'                      # shorthand for push
-alias grep='grep --color=auto'           # always show colored matches
-
-# Ghostty Terminal Shortcuts
-alias ghost='open -a Ghostty .'          # open Ghostty in current dir
-alias gh='ghostty'                       # shorthand for Ghostty
-alias ghelp='ghostty +help'              # open Ghostty help menu
-alias boo='ghostty +boo'                 # 👻 fun Easter egg
-
-# Config Shortcuts
-alias zrc='open ~/.zshrc'                # open zsh configuration file
-alias p10k='p10k configure'              # reconfigure Powerlevel10k
-alias reload='source ~/.zshrc'           # reload zsh configuration
-alias c='code .'                         # open VS Code in current directory
-alias rl='reload l'                      # reload + open library
-
-# Updates & Utilities
-alias brewup='brew update && brew upgrade && brew cleanup' # Updates Homebrew
-
-# Ghostty Superstart Routing
-alias library='libraryMap'
-alias lib='library'
-alias l='lib'
-alias help='helpRouter'
-
-# ============================================================
 # CORE TERMINAL SETTINGS — STANDARD CONFIG
 # ============================================================
 
@@ -54,7 +19,6 @@ source $ZSH/oh-my-zsh.sh
 autoload -U colors && colors
 setopt PROMPT_SUBST
 export TERM=xterm-256color
-export TERM_PROGRAM=ghostty
 
 # Shell Options & History
 setopt autocd correct extendedglob hist_ignore_dups share_history inc_append_history
@@ -66,18 +30,20 @@ SAVEHIST=10000
 export PATH="$HOME/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 export EDITOR="code -w"
 
-# VS Code Integration
-export VSCODE_SHELL_INTEGRATION=1
-
 # Plugins: Autosuggestions + Syntax Highlighting
-if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-fi
-if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
+# Homebrew lives in /opt/homebrew on Apple Silicon and /usr/local on Intel
+for zsh_plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  for brew_share in /opt/homebrew/share /usr/local/share; do
+    if [[ -r "$brew_share/$zsh_plugin/$zsh_plugin.zsh" ]]; then
+      source "$brew_share/$zsh_plugin/$zsh_plugin.zsh"
+      break
+    fi
+  done
+done
+unset brew_share zsh_plugin
 
 # Visual Styles
+typeset -gA ZSH_HIGHLIGHT_STYLES         # keeps the lines below from failing if the plugin is missing
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#555 italic'
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern cursor)
 ZSH_HIGHLIGHT_STYLES[comment]='fg=#666'
@@ -93,6 +59,41 @@ extract() { tar -xf "$1" || unzip "$1"; }
 
 # Powerlevel10k Config Loader
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# ============================================================
+# USER ALIASES — SAFE TO EDIT
+# ============================================================
+
+# Terminal Shortcuts
+alias ll='ls -alF'                       # detailed file list
+alias la='ls -A'                         # show hidden files
+alias lc='ls -CF'                        # compact list
+alias gs='git status'                    # quick Git status
+alias gc='git commit'                    # shorthand for commit
+alias gp='git push'                      # shorthand for push
+alias grep='grep --color=auto'           # always show colored matches
+
+# Ghostty Terminal Shortcuts
+alias ghost='open -a Ghostty .'          # open Ghostty in current dir
+alias gh='ghostty'                       # shorthand for Ghostty (off if GitHub CLI is installed)
+(( $+commands[gh] )) && unalias gh
+alias ghelp='ghostty +help'              # open Ghostty help menu
+alias boo='ghostty +boo'                 # 👻 fun Easter egg
+
+# Config Shortcuts
+alias zrc='open ~/.zshrc'                # open zsh configuration file
+alias reload='source ~/.zshrc'           # reload zsh configuration
+alias c='code .'                         # open VS Code in current directory
+alias rl='reload && l'                   # reload + open library
+
+# Updates & Utilities
+alias brewup='brew update && brew upgrade && brew cleanup' # Updates Homebrew
+
+# Ghostty Superstart Routing
+alias library='libraryMap'               # show every shortcut by category
+alias lib='library'                      # shorthand for library
+alias l='lib'                            # shorter shorthand for library
+alias help='helpRouter'                  # open the help menu
 
 # ============================================================
 # GHOSTTY ADVANCED LIBRARY + HELP SYSTEM
@@ -114,12 +115,12 @@ alias library:ghostty='
 '
 
 alias library:system='
-  GREP_COLOR="1;36" grep --color=always "^alias zrc\|alias p10k\|alias reload" ~/.zshrc |
+  GREP_COLOR="1;36" grep --color=always "^alias zrc\|alias reload\|alias rl" ~/.zshrc |
   highlights
 '
 
 alias library:util='
-  GREP_COLOR="1;32" grep --color=always "^\<alias \(brewup\|library\|lib\|l\|c\)\>" ~/.zshrc |
+  GREP_COLOR="1;32" grep --color=always "^\<alias \(brewup\|library\|lib\|l\|help\|c\)\>" ~/.zshrc |
   highlights
   printf "\n"
 '
@@ -157,7 +158,7 @@ helpMenu() {
     ""|help)
       echo ""
       echo "┌───────────────────────────────────────────────┐"
-      echo "│ 🧭 Ghostty Superstart FAQs                   │"
+      echo "│ 🧭 Ghostty Superstart FAQs                    │"
       echo "└───────────────────────────────────────────────┘"
       echo ""
       echo "Usage:"
@@ -178,7 +179,7 @@ helpMenu() {
       echo "  • To see all terminal aliases, type 'alias'"
       echo "  • To view your custom alias sets, use 'library', 'lib', or 'l'"
       echo "  • Input color changes based on command validity."
-      echo "  • Typo Legend: Y = auto-correct, E = edit, A = abort, B = run anyway"
+      echo "  • Typo Legend: Y = auto-correct, N = run anyway, E = edit, A = abort"
       echo ""
       ;;
     *)
