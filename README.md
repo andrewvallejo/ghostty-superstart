@@ -77,7 +77,7 @@ macOS with <a href='https://brew.sh'>Homebrew</a> installed
 ```bash
 git clone https://github.com/andrewvallejo/ghostty-superstart.git
 cd ghostty-superstart
-brew bundle && chmod +x install.sh && ./install.sh
+chmod +x install.sh && ./install.sh
 ```
 
 ---

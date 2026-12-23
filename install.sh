@@ -41,6 +41,11 @@ install_file() {
   cp "$1" "$2"
 }
 
+if ! command -v brew >/dev/null; then
+  echo "Homebrew is required. Install it from https://brew.sh and run this again."
+  exit 1
+fi
+
 echo "Running Brew Bundle..."
 if brew bundle --no-upgrade --verbose; then
   echo "Brew bundle completed successfully."
