@@ -52,7 +52,7 @@ echo "Running Brew Bundle..."
 if brew bundle --no-upgrade --verbose; then
   echo "Brew bundle completed successfully."
 else
-  echo "Some Brewfile items failed (likely deprecated taps). Continuing anyway..."
+  echo "Some Brewfile items failed (details above). Continuing anyway..."
 fi
 
 # ───────────────────────────────
@@ -145,4 +145,4 @@ else
   echo "Skipping VS Code setup (--skip-vscode)."
 fi
 
-echo "✅ Ghostty Superstart setup complete."
+echo "✅ Ghostty Superstart setup complete. Open a new Ghostty window to see it."
