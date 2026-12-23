@@ -94,7 +94,7 @@ You can skip specific parts of the setup if you’ve already configured them:
 ./install.sh --skip-zsh       # Skip installing .zshrc
 ./install.sh --skip-ghostty   # Skip modifying Ghostty config
 ./install.sh --skip-vscode    # Skip updating VS Code settings
-./install.sh --skip-pk10      # Skip Powerlevel10k pre-configuration
+./install.sh --skip-p10k      # Skip Powerlevel10k pre-configuration
 ```
 
 You can combine flags to skip multiple steps:

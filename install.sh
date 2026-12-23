@@ -22,6 +22,7 @@ for arg in "$@"; do
     --skip-ghostty) SKIP_GHOSTTY=true ;;
     --skip-vscode) SKIP_VSCODE=true ;;
     --skip-p10k) SKIP_P10K=true ;;
+    *) echo "Unknown option: $arg"; exit 1 ;;
   esac
 done
 
