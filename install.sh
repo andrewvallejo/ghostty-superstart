@@ -41,6 +41,18 @@ install_file() {
   cp "$1" "$2"
 }
 
+install_checkout() {
+  local url="$1" directory="$2" marker="$3"
+  if [ -f "$directory/$marker" ]; then
+    return
+  fi
+  if [ -e "$directory" ] || [ -L "$directory" ]; then
+    printf 'Expected %s in %s. Move that path aside to keep its contents, then run the installer again.\n' "$marker" "$directory" >&2
+    return 1
+  fi
+  git clone --depth=1 "$url" "$directory"
+}
+
 # Homebrew may be installed but not on PATH yet, which is common on a new Mac.
 export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 if ! command -v brew >/dev/null; then
@@ -62,14 +74,8 @@ if [ "$SKIP_ZSH" = false ]; then
   # zshrc loads both of these, so they have to be in place before it is.
   OMZ_DIR="$HOME/.oh-my-zsh"
   P10K_DIR="$OMZ_DIR/custom/themes/powerlevel10k"
-  if [ ! -f "$OMZ_DIR/oh-my-zsh.sh" ]; then
-    echo "Installing Oh My Zsh..."
-    git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$OMZ_DIR"
-  fi
-  if [ ! -f "$P10K_DIR/powerlevel10k.zsh-theme" ]; then
-    echo "Installing Powerlevel10k..."
-    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$P10K_DIR"
-  fi
+  install_checkout https://github.com/ohmyzsh/ohmyzsh.git "$OMZ_DIR" oh-my-zsh.sh
+  install_checkout https://github.com/romkatv/powerlevel10k.git "$P10K_DIR" powerlevel10k.zsh-theme
 
   echo "Installing Zsh configuration..."
   if [ -f "./zshrc" ]; then

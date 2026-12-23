@@ -32,15 +32,15 @@ export EDITOR="code -w"
 
 # Plugins: Autosuggestions + Syntax Highlighting
 # Homebrew lives in /opt/homebrew on Apple Silicon and /usr/local on Intel
-brew_share=/usr/local/share
-[[ -d /opt/homebrew/share ]] && brew_share=/opt/homebrew/share
-if [[ -r $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-  source $brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh
-fi
-if [[ -r $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-  source $brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-unset brew_share
+for zsh_plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  for brew_share in /opt/homebrew/share /usr/local/share; do
+    if [[ -r "$brew_share/$zsh_plugin/$zsh_plugin.zsh" ]]; then
+      source "$brew_share/$zsh_plugin/$zsh_plugin.zsh"
+      break
+    fi
+  done
+done
+unset brew_share zsh_plugin
 
 # Visual Styles
 typeset -gA ZSH_HIGHLIGHT_STYLES         # keeps the lines below from failing if the plugin is missing
