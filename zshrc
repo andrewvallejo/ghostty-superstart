@@ -1,39 +1,4 @@
 # ============================================================
-# USER ALIASES — SAFE TO EDIT
-# ============================================================
-
-# Terminal Shortcuts
-alias ll='ls -alF'                       # detailed file list
-alias la='ls -A'                         # show hidden files
-alias lc='ls -CF'                        # compact list
-alias gs='git status'                    # quick Git status
-alias gc='git commit'                    # shorthand for commit
-alias gp='git push'                      # shorthand for push
-alias grep='grep --color=auto'           # always show colored matches
-
-# Ghostty Terminal Shortcuts
-alias ghost='open -a Ghostty .'          # open Ghostty in current dir
-alias gh='ghostty'                       # shorthand for Ghostty
-alias ghelp='ghostty +help'              # open Ghostty help menu
-alias boo='ghostty +boo'                 # 👻 fun Easter egg
-
-# Config Shortcuts
-alias zrc='open ~/.zshrc'                # open zsh configuration file
-alias p10k='p10k configure'              # reconfigure Powerlevel10k
-alias reload='source ~/.zshrc'           # reload zsh configuration
-alias c='code .'                         # open VS Code in current directory
-alias rl='reload l'                      # reload + open library
-
-# Updates & Utilities
-alias brewup='brew update && brew upgrade && brew cleanup' # Updates Homebrew
-
-# Ghostty Superstart Routing
-alias library='libraryMap'
-alias lib='library'
-alias l='lib'
-alias help='helpRouter'
-
-# ============================================================
 # CORE TERMINAL SETTINGS — STANDARD CONFIG
 # ============================================================
 
@@ -98,6 +63,41 @@ extract() { tar -xf "$1" || unzip "$1"; }
 
 # Powerlevel10k Config Loader
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# ============================================================
+# USER ALIASES — SAFE TO EDIT
+# ============================================================
+
+# Terminal Shortcuts
+alias ll='ls -alF'                       # detailed file list
+alias la='ls -A'                         # show hidden files
+alias lc='ls -CF'                        # compact list
+alias gs='git status'                    # quick Git status
+alias gc='git commit'                    # shorthand for commit
+alias gp='git push'                      # shorthand for push
+alias grep='grep --color=auto'           # always show colored matches
+
+# Ghostty Terminal Shortcuts
+alias ghost='open -a Ghostty .'          # open Ghostty in current dir
+alias gh='ghostty'                       # shorthand for Ghostty
+alias ghelp='ghostty +help'              # open Ghostty help menu
+alias boo='ghostty +boo'                 # 👻 fun Easter egg
+
+# Config Shortcuts
+alias zrc='open ~/.zshrc'                # open zsh configuration file
+alias p10k='p10k configure'              # reconfigure Powerlevel10k
+alias reload='source ~/.zshrc'           # reload zsh configuration
+alias c='code .'                         # open VS Code in current directory
+alias rl='reload l'                      # reload + open library
+
+# Updates & Utilities
+alias brewup='brew update && brew upgrade && brew cleanup' # Updates Homebrew
+
+# Ghostty Superstart Routing
+alias library='libraryMap'
+alias lib='library'
+alias l='lib'
+alias help='helpRouter'
 
 # ============================================================
 # GHOSTTY ADVANCED LIBRARY + HELP SYSTEM
