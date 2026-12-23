@@ -112,7 +112,7 @@ else
 fi
 
 # ───────────────────────────────
-# VS Code Config (append)
+# VS Code Config (add missing settings)
 # ───────────────────────────────
 if [ "$SKIP_VSCODE" = false ]; then
   VSCODE_DIR="$HOME/Library/Application Support/Code/User"
@@ -120,15 +120,15 @@ if [ "$SKIP_VSCODE" = false ]; then
   VSCODE_SOURCE="./vscode-settings.txt"
   mkdir -p "$VSCODE_DIR"
 
-  if [ -f "$VSCODE_FILE" ]; then
-    echo "Injecting VS Code settings above final brace..."
-    cp "$VSCODE_FILE" "$VSCODE_FILE.bak"
+  if [ -s "$VSCODE_FILE" ]; then
+    echo "Adding missing VS Code settings..."
     TMP_FILE=$(mktemp)
-    sed '$d' "$VSCODE_FILE" > "$TMP_FILE"          # remove last line
-    echo "," >> "$TMP_FILE"                        # ensure valid JSON continuation
-    cat "$VSCODE_SOURCE" >> "$TMP_FILE"            # append terminal block
-    echo "}" >> "$TMP_FILE"                        # close JSON object
-    mv "$TMP_FILE" "$VSCODE_FILE"
+    if python3 ./merge-vscode-settings.py "$VSCODE_SOURCE" "$VSCODE_FILE" > "$TMP_FILE"; then
+      install_file "$TMP_FILE" "$VSCODE_FILE"
+    else
+      echo "Warning: VS Code settings were left unchanged. You can copy them in by hand from vscode-settings.txt."
+    fi
+    rm "$TMP_FILE"
   else
     echo "Installing new VS Code settings..."
     cp "$VSCODE_SOURCE" "$VSCODE_FILE"
