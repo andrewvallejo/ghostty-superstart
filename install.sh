@@ -51,6 +51,18 @@ fi
 # Zsh Config (create/overwrite)
 # ───────────────────────────────
 if [ "$SKIP_ZSH" = false ]; then
+  # zshrc loads both of these, so they have to be in place before it is.
+  OMZ_DIR="$HOME/.oh-my-zsh"
+  P10K_DIR="$OMZ_DIR/custom/themes/powerlevel10k"
+  if [ ! -f "$OMZ_DIR/oh-my-zsh.sh" ]; then
+    echo "Installing Oh My Zsh..."
+    git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$OMZ_DIR"
+  fi
+  if [ ! -f "$P10K_DIR/powerlevel10k.zsh-theme" ]; then
+    echo "Installing Powerlevel10k..."
+    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$P10K_DIR"
+  fi
+
   echo "Installing Zsh configuration..."
   if [ -f "./zshrc" ]; then
     install_file ./zshrc "$HOME/.zshrc"
