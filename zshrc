@@ -19,7 +19,6 @@ source $ZSH/oh-my-zsh.sh
 autoload -U colors && colors
 setopt PROMPT_SUBST
 export TERM=xterm-256color
-export TERM_PROGRAM=ghostty
 
 # Shell Options & History
 setopt autocd correct extendedglob hist_ignore_dups share_history inc_append_history
@@ -30,9 +29,6 @@ SAVEHIST=10000
 # Path & Editor
 export PATH="$HOME/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 export EDITOR="code -w"
-
-# VS Code Integration
-export VSCODE_SHELL_INTEGRATION=1
 
 # Plugins: Autosuggestions + Syntax Highlighting
 # Homebrew lives in /opt/homebrew on Apple Silicon and /usr/local on Intel
