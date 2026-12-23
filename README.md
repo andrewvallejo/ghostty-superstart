@@ -214,7 +214,7 @@ Aliases and functions let you move faster by shortening or grouping commands you
       </td>
     </tr>
     <tr><td><code>ghost</code></td><td><code>open -a Ghostty .</code></td><td>Open Ghostty in current directory</td></tr>
-    <tr><td><code>gh</code></td><td><code>ghostty</code></td><td>Launch Ghostty</td></tr>
+    <tr><td><code>gh</code></td><td><code>ghostty</code></td><td>Launch Ghostty (skipped if GitHub CLI is installed)</td></tr>
     <tr><td><code>ghelp</code></td><td><code>ghostty +help</code></td><td>Open Ghostty help menu</td></tr>
     <tr><td><code>boo</code></td><td><code>ghostty +boo</code></td><td>Fun Ghostty Easter egg</td></tr>
     <!-- ───────────── System & Utility Aliases ───────────── -->

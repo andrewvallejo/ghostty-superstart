@@ -79,7 +79,7 @@ alias grep='grep --color=auto'           # always show colored matches
 
 # Ghostty Terminal Shortcuts
 alias ghost='open -a Ghostty .'          # open Ghostty in current dir
-alias gh='ghostty'                       # shorthand for Ghostty
+(( $+commands[gh] )) || alias gh='ghostty' # shorthand for Ghostty, unless GitHub CLI is installed
 alias ghelp='ghostty +help'              # open Ghostty help menu
 alias boo='ghostty +boo'                 # 👻 fun Easter egg
 
