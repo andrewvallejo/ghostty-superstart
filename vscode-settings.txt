@@ -7,7 +7,7 @@
     "zsh": { "path": "/bin/zsh", "args": ["-l"] }
   },
   "terminal.external.osxExec": "Ghostty.app",
-  "terminal.integrated.fontFamily": "Fira Code Retina",
+  "terminal.integrated.fontFamily": "'Fira Code Retina', 'MesloLGS Nerd Font'",
   "terminal.integrated.fontSize": 13,
   "terminal.integrated.lineHeight": 1.2,
   "terminal.integrated.cursorStyle": "underline",

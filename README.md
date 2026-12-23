@@ -134,7 +134,7 @@ You can combine flags to skip multiple steps:
 | **zsh-syntax-highlighting** | Plugin    | Adds syntax highlighting to commands while typing in Zsh.       | [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) |
 | **ghostty**                 | Terminal  | Fast, GPU-accelerated terminal emulator for macOS.              | [ghostty.org](https://ghostty.org)                                              |
 | **font-fira-code**          | Font      | Monospaced font with programming ligatures.                     | [Fira Code](https://github.com/tonsky/FiraCode)                                 |
-| **font-meslo-lg-nerd-font** | Font      | Powerlevel10k-compatible Nerd Font (default in themes).         | [nerdfonts.com](https://www.nerdfonts.com)                                      |
+| **font-meslo-lg-nerd-font** | Font      | Nerd Font that fills in the prompt icons in VS Code.            | [nerdfonts.com](https://www.nerdfonts.com)                                      |
 
 <!-- ============================================================
    Ghostty Superstart – Setup - Configuration Directory
