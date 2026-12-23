@@ -75,7 +75,8 @@ alias grep='grep --color=auto'           # always show colored matches
 
 # Ghostty Terminal Shortcuts
 alias ghost='open -a Ghostty .'          # open Ghostty in current dir
-(( $+commands[gh] )) || alias gh='ghostty' # shorthand for Ghostty, unless GitHub CLI is installed
+alias gh='ghostty'                       # shorthand for Ghostty (off if GitHub CLI is installed)
+(( $+commands[gh] )) && unalias gh
 alias ghelp='ghostty +help'              # open Ghostty help menu
 alias boo='ghostty +boo'                 # 👻 fun Easter egg
 
@@ -89,10 +90,10 @@ alias rl='reload && l'                   # reload + open library
 alias brewup='brew update && brew upgrade && brew cleanup' # Updates Homebrew
 
 # Ghostty Superstart Routing
-alias library='libraryMap'
-alias lib='library'
-alias l='lib'
-alias help='helpRouter'
+alias library='libraryMap'               # show every shortcut by category
+alias lib='library'                      # shorthand for library
+alias l='lib'                            # shorter shorthand for library
+alias help='helpRouter'                  # open the help menu
 
 # ============================================================
 # GHOSTTY ADVANCED LIBRARY + HELP SYSTEM
@@ -114,12 +115,12 @@ alias library:ghostty='
 '
 
 alias library:system='
-  GREP_COLOR="1;36" grep --color=always "^alias zrc\|alias reload" ~/.zshrc |
+  GREP_COLOR="1;36" grep --color=always "^alias zrc\|alias reload\|alias rl" ~/.zshrc |
   highlights
 '
 
 alias library:util='
-  GREP_COLOR="1;32" grep --color=always "^\<alias \(brewup\|library\|lib\|l\|c\)\>" ~/.zshrc |
+  GREP_COLOR="1;32" grep --color=always "^\<alias \(brewup\|library\|lib\|l\|help\|c\)\>" ~/.zshrc |
   highlights
   printf "\n"
 '
