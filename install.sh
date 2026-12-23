@@ -25,6 +25,21 @@ for arg in "$@"; do
   esac
 done
 
+# Copy $1 over $2. If $2 already exists with different content, keep a
+# timestamped backup next to it first, so re-runs never overwrite a backup.
+install_file() {
+  if [ -f "$2" ]; then
+    if cmp -s "$1" "$2"; then
+      echo "Already up to date: $2"
+      return
+    fi
+    BACKUP_FILE="$2.bak.$(date +%Y%m%d-%H%M%S)"
+    cp -p "$2" "$BACKUP_FILE"
+    echo "Backed up existing file to $BACKUP_FILE"
+  fi
+  cp "$1" "$2"
+}
+
 echo "Running Brew Bundle..."
 if brew bundle --no-upgrade --verbose; then
   echo "Brew bundle completed successfully."
@@ -38,9 +53,9 @@ fi
 if [ "$SKIP_ZSH" = false ]; then
   echo "Installing Zsh configuration..."
   if [ -f "./zshrc" ]; then
-    cp ./zshrc ~/.zshrc
+    install_file ./zshrc "$HOME/.zshrc"
   elif [ -f "./.zshrc" ]; then
-    cp ./.zshrc ~/.zshrc
+    install_file ./.zshrc "$HOME/.zshrc"
   else
     echo "Warning: no zshrc file found in repo."
   fi
@@ -54,13 +69,8 @@ fi
 if [ "$SKIP_P10K" = true ]; then
   echo "Skipping Powerlevel10k setup (--skip-p10k)."
 else
-  P10K_FILE="$HOME/.p10k.zsh"
-  if [ -f "$P10K_FILE" ]; then
-    echo "Backing up existing Powerlevel10k config..."
-    cp "$P10K_FILE" "$P10K_FILE.bak"
-  fi
   echo "Installing Powerlevel10k configuration..."
-  cp ./p10k.zsh "$P10K_FILE"
+  install_file ./p10k.zsh "$HOME/.p10k.zsh"
 fi
 
 # ───────────────────────────────
@@ -77,7 +87,9 @@ if [ "$SKIP_GHOSTTY" = false ]; then
     else
       echo "Prepending Ghostty config..."
       TMP_FILE=$(mktemp)
-      cat ./ghostty-config.txt "$GHOSTTY_FILE" > "$TMP_FILE" && mv "$TMP_FILE" "$GHOSTTY_FILE"
+      cat ./ghostty-config.txt "$GHOSTTY_FILE" > "$TMP_FILE"
+      install_file "$TMP_FILE" "$GHOSTTY_FILE"
+      rm "$TMP_FILE"
     fi
   else
     echo "Installing new Ghostty config..."

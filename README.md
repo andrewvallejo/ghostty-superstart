@@ -145,10 +145,11 @@ You can combine flags to skip multiple steps:
 | Tool          | Path                                                         | Notes                                                                                                                   |
 | ------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | Ghostty       | `~/Library/Application Support/com.mitchellh.ghostty/config` | Sets up font, cursor style, and other terminal appearance options.                                                      |
-| Zsh           | `~/.zshrc`                                                   | Adds Oh My Zsh, Powerlevel10k, aliases, and plugin setup for autosuggestions and syntax highlighting.                   |
+| Zsh           | `~/.zshrc`                                                   | Replaces your `.zshrc` with Oh My Zsh, Powerlevel10k, aliases, and plugin setup for autosuggestions and syntax highlighting. |
 | Powerlevel10k | `~/.p10k.zsh`                                                | Stores your prompt theme configuration (colors, icons, and layout). Can be reconfigured anytime using `p10k configure`. |
 | VS Code       | `~/Library/Application Support/Code/User/settings.json`      | Appends terminal theme, font, and color customizations to match Ghostty.                                                |
 
+> If a file already exists and would change, the installer first saves a copy next to it, ending in `.bak.<date>-<time>`.
 > Navigate to configs in Terminal via `open <path>`.
 > VS Code must be accessed directly through the Command Palette (`⌘ + ⇧ + P` → “Open Settings (JSON)”).
 
