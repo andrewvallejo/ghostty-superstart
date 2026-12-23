@@ -83,7 +83,7 @@ alias boo='ghostty +boo'                 # 👻 fun Easter egg
 alias zrc='open ~/.zshrc'                # open zsh configuration file
 alias reload='source ~/.zshrc'           # reload zsh configuration
 alias c='code .'                         # open VS Code in current directory
-alias rl='reload l'                      # reload + open library
+alias rl='reload && l'                   # reload + open library
 
 # Updates & Utilities
 alias brewup='brew update && brew upgrade && brew cleanup' # Updates Homebrew
