@@ -4,6 +4,12 @@
 # Ghostty Superstart Installer
 # ============================================================
 
+# Stop at the first failed step instead of carrying on to "setup complete".
+set -e
+
+# The config files sit next to this script, so work from there.
+cd "$(dirname "$0")"
+
 # Flags
 SKIP_ZSH=false
 SKIP_GHOSTTY=false
