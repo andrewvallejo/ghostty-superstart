@@ -41,6 +41,8 @@ install_file() {
   cp "$1" "$2"
 }
 
+# Homebrew may be installed but not on PATH yet, which is common on a new Mac.
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 if ! command -v brew >/dev/null; then
   echo "Homebrew is required. Install it from https://brew.sh and run this again."
   exit 1
